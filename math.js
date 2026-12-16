@@ -40,6 +40,7 @@ if(typeof document!=='undefined'){
  }
  form.addEventListener('input',show)
  form.addEventListener('submit',e=>e.preventDefault())
- form.addEventListener('reset',()=>queueMicrotask(show))
+ form.addEventListener('reset',event=>{event.preventDefault();for(const input of form.querySelectorAll('input'))input.value=input.defaultValue;show()})
  show()
 }
+
